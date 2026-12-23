@@ -187,6 +187,7 @@ function Chat({ ocrEnabled }: { ocrEnabled: boolean }) {
             value={input}
             onChangeText={setInput}
             placeholder={reading ? '사진에서 글자를 읽는 중…' : '메시지 보내기'}
+            placeholderTextColor="#7A8190" // 폰이 어두운 모드면 기본색이 밝아져 흰 입력칸에서 안 보인다
             editable={!busy && !reading}
             multiline
             submitBehavior="submit"

@@ -1,9 +1,10 @@
 // 카메라 화면. 찍은 사진을 대화 화면으로 넘기고 닫힌다. 권한이 없으면 켜는 방법을 안내한다.
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { leaveTakenPhoto, PHOTO_QUALITY } from '@/lib/photo';
 
@@ -14,6 +15,7 @@ function close() {
 
 export default function CameraScreen() {
   const [permission, requestPermission, getPermission] = useCameraPermissions();
+  const insets = useSafeAreaInsets();
   const camera = useRef<CameraView>(null);
   const asked = useRef(false);
   const [ready, setReady] = useState(false);
@@ -51,7 +53,9 @@ export default function CameraScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.frame} edges={['top', 'bottom']}>
+    // SafeAreaView는 이 화면에서 위쪽 여백이 빠져 '닫기'가 시계와 겹쳤다. 여백 값을 직접 넣는다.
+    <View style={[styles.frame, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <StatusBar style="light" />
       <Stack.Screen options={{ headerShown: false, title: '사진 찍기' }} />
       <View style={styles.top}>
         <Pressable onPress={close} hitSlop={12} accessibilityRole="button">
@@ -100,7 +104,7 @@ export default function CameraScreen() {
           </Pressable>
         </View>
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
