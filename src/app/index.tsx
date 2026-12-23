@@ -147,6 +147,8 @@ function Chat({ ocrEnabled }: { ocrEnabled: boolean }) {
           </Link>
         </View>
       </View>
+      {/* 웹 화면과 같은 문장. 대화를 넘겨도 늘 보이게 목록 밖에 둔다. */}
+      <Text style={styles.aiNotice}>AI 캐릭터와의 대화입니다</Text>
       <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           ref={scroll}
@@ -185,6 +187,7 @@ function Chat({ ocrEnabled }: { ocrEnabled: boolean }) {
             value={input}
             onChangeText={setInput}
             placeholder={reading ? '사진에서 글자를 읽는 중…' : '메시지 보내기'}
+            placeholderTextColor="#7A8190" // 폰이 어두운 모드면 기본색이 밝아져 흰 입력칸에서 안 보인다
             editable={!busy && !reading}
             multiline
             submitBehavior="submit"
@@ -207,6 +210,7 @@ const styles = StyleSheet.create({
   headerSide: { width: 72 },
   headerRight: { alignItems: 'flex-end' },
   headerTitle: { flex: 1, textAlign: 'center', fontSize: 17, fontWeight: '600', color: '#1F2430' },
+  aiNotice: { paddingVertical: 6, textAlign: 'center', fontSize: 12, color: '#5B6270', backgroundColor: '#F3F4F6' },
   list: { padding: 16, gap: 8 },
   empty: { textAlign: 'center', color: '#5B6270', marginTop: 24 },
   bubble: { maxWidth: '82%', paddingHorizontal: 12, paddingVertical: 9, borderRadius: 14 },
